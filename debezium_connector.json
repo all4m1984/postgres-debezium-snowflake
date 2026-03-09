@@ -1,0 +1,33 @@
+{
+  "name": "pharmacy-demo-pg-source",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "debezium_user",
+    "database.password": "${DEBEZIUM_PASSWORD:-changeme_debezium_password}",
+    "database.dbname": "${PG_DB:-pharmacy_demo}",
+    "database.server.name": "pharmacy_demo",
+    "plugin.name": "wal2json",
+    "slot.name": "debezium_pharmacy_demo",
+    "database.history.kafka.bootstrap.servers": "kafka:9092",
+    "database.history.kafka.topic": "schema-changes.pharmacy_demo",
+    "table.include.list": "public.regions,public.product_categories,public.stores,public.suppliers,public.products,public.customers,public.employees,public.discount_programs,public.sales_transactions,public.sales_transaction_items,public.delivery_orders,public.delivery_order_items,public.inventory_movements,public.purchase_orders,public.discount_applications",
+    "transforms": "unwrap,route",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.unwrap.add.fields": "op,table,source.ts_ms",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "pharmacy_demo\\.public\\.(.*)",
+    "transforms.route.replacement": "pharmacy_demo.$1",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "double",
+    "time.precision.mode": "connect",
+    "tombstones.on.delete": "false",
+    "tasks.max": "1"
+  }
+}

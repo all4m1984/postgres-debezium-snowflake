@@ -1,0 +1,25 @@
+{
+  "name": "pharmacy-demo-snowflake-sink",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "topics": "pharmacy_demo.regions,pharmacy_demo.product_categories,pharmacy_demo.stores,pharmacy_demo.suppliers,pharmacy_demo.products,pharmacy_demo.customers,pharmacy_demo.employees,pharmacy_demo.discount_programs,pharmacy_demo.sales_transactions,pharmacy_demo.sales_transaction_items,pharmacy_demo.delivery_orders,pharmacy_demo.delivery_order_items,pharmacy_demo.inventory_movements,pharmacy_demo.purchase_orders,pharmacy_demo.discount_applications",
+    "snowflake.topic2table.map": "pharmacy_demo.regions:RAW_REGIONS,pharmacy_demo.product_categories:RAW_PRODUCT_CATEGORIES,pharmacy_demo.stores:RAW_STORES,pharmacy_demo.suppliers:RAW_SUPPLIERS,pharmacy_demo.products:RAW_PRODUCTS,pharmacy_demo.customers:RAW_CUSTOMERS,pharmacy_demo.employees:RAW_EMPLOYEES,pharmacy_demo.discount_programs:RAW_DISCOUNT_PROGRAMS,pharmacy_demo.sales_transactions:RAW_SALES_TRANSACTIONS,pharmacy_demo.sales_transaction_items:RAW_SALES_TRANSACTION_ITEMS,pharmacy_demo.delivery_orders:RAW_DELIVERY_ORDERS,pharmacy_demo.delivery_order_items:RAW_DELIVERY_ORDER_ITEMS,pharmacy_demo.inventory_movements:RAW_INVENTORY_MOVEMENTS,pharmacy_demo.purchase_orders:RAW_PURCHASE_ORDERS,pharmacy_demo.discount_applications:RAW_DISCOUNT_APPLICATIONS",
+    "snowflake.url.name": "<SNOWFLAKE_ACCOUNT>.snowflakecomputing.com",
+    "snowflake.user.name": "<SNOWFLAKE_USER>",
+    "snowflake.private.key": "<PASTE_PRIVATE_KEY_CONTENT_HERE>",
+    "snowflake.private.key.passphrase": "",
+    "snowflake.database.name": "PHARMACY_DEMO",
+    "snowflake.schema.name": "BRONZE",
+    "snowflake.role.name": "SYSADMIN",
+    "snowflake.ingestion.method": "SNOWPIPE_STREAMING",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "tasks.max": "4",
+    "buffer.count.records": "10000",
+    "buffer.flush.time": "10",
+    "buffer.size.bytes": "5000000",
+    "snowflake.enable.schematization": "true",
+    "snowflake.schema.evolution": "ENABLE"
+  }
+}

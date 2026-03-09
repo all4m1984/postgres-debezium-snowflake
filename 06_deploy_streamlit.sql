@@ -1,0 +1,24 @@
+-- ============================================================
+-- 06_deploy_streamlit.sql
+-- Pharmacy CDC Demo - Deploy Streamlit App to Snowflake
+-- Run this in Snowflake AFTER all Gold tables are populated
+-- ============================================================
+
+USE ROLE SYSADMIN;
+USE WAREHOUSE PHARMACY_DEMO_WH;
+USE SCHEMA PHARMACY_DEMO.ANALYTICS;
+
+CREATE STAGE IF NOT EXISTS PHARMACY_DEMO.ANALYTICS.STREAMLIT_STAGE
+  DIRECTORY = (ENABLE = TRUE);
+
+PUT file://05_streamlit_dashboard.py @PHARMACY_DEMO.ANALYTICS.STREAMLIT_STAGE
+  AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+
+CREATE OR REPLACE STREAMLIT PHARMACY_DEMO.ANALYTICS.PHARMACY_DEMO_DASHBOARD
+  ROOT_LOCATION = '@PHARMACY_DEMO.ANALYTICS.STREAMLIT_STAGE'
+  MAIN_FILE = '05_streamlit_dashboard.py'
+  QUERY_WAREHOUSE = PHARMACY_DEMO_WH
+  TITLE = 'Pharmacy Analytics Dashboard';
+
+GRANT USAGE ON STREAMLIT PHARMACY_DEMO.ANALYTICS.PHARMACY_DEMO_DASHBOARD
+  TO ROLE PHARMACY_DEMO_ANALYST_ROLE;
